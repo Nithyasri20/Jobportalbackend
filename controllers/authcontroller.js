@@ -1,4 +1,4 @@
-// server/controllers/authController.js
+// server/controllers/authcontroller.js
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
@@ -60,7 +60,7 @@ exports.login = async (req, res) => {
 };
 
 // @desc    Get user profile
-// @route   GET /api/auth/profile
+// @route   GET /api/auth/me
 // @access  Private
 exports.getUserProfile = async (req, res) => {
   try {
@@ -69,4 +69,11 @@ exports.getUserProfile = async (req, res) => {
   } catch (error) {
     res.status(404).json({ message: 'User not found' });
   }
+};
+
+// @desc    Logout user
+// @route   GET /api/auth/logout
+// @access  Private
+exports.logout = async (req, res) => {
+  res.json({ message: 'User logged out successfully' });
 };
